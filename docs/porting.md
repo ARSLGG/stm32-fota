@@ -184,7 +184,6 @@ const fota_net_t *fota_net(void)
 
 `recv` returns the number of bytes read, 0 when nothing arrived within
 `timeout_ms`, and a negative value when the peer closed the connection.
-`tests/sim.c` has one built this way on POSIX sockets.
 
 ## Other families and other toolchains
 

@@ -15,4 +15,3 @@ First release.
   `fota_config.h`, `fota_server.py` for the bench
 - STM32CubeIDE example projects: F407 + SIM7600 + W25Q, F411 + W5500
 - Guides, block diagrams and a PDF manual in English and Turkish
-- Automated test suite with power-cut injection and dropped connections

@@ -199,8 +199,6 @@ const fota_net_t *fota_net(void)
 
 `recv` okunan bayt sayısını döner. `timeout_ms` içinde hiçbir şey
 gelmezse 0, karşı taraf bağlantıyı kapattıysa negatif bir değer döner.
-`tests/sim.c` içinde POSIX soketleri üzerine bu şekilde yazılmış bir
-örnek var.
 
 ## Diğer aileler ve diğer derleyiciler
 

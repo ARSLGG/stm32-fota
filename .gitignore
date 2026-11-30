@@ -1,4 +1,3 @@
-tests/build/
 *.fota
 *.key
 __pycache__/

@@ -32,16 +32,9 @@ STM32 families: F0, F1, F2, F3, F4, F7, G0, G4, H7, L0, L1, L4, WB.
 
 ## Status
 
-Version 1.0.0. The `tests/` folder holds an automated test suite that
-runs the whole update path:
-
-- the SIM800, SIM7600, Quectel and ESP-AT drivers, and both slot types
-  (internal flash and W25Q)
-- power cuts during download and install, and dropped connections
-- wrong keys, images for another board, rollback
-
-The STM32CubeIDE example projects build without warnings with the GNU Arm
-toolchain. Bug reports and pull requests are welcome.
+Version 1.0.0. The STM32CubeIDE example projects build without warnings
+with the GNU Arm toolchain, and GitHub Actions builds them again on every
+push. Bug reports and pull requests are welcome.
 
 ## How it fits together
 
@@ -213,33 +206,6 @@ The bootloader RAM figures include the 1.5 KB of stack and heap that the
 linker script reserves. During a download the calling task needs 2-3 KB
 of stack.
 
-## Tests
-
-```
-cd tests
-make            # builds every variant and runs them
-make VERBOSE=1  # with the library log
-```
-
-You need a C compiler and Python 3; it runs on Linux and macOS. The
-tests cover:
-
-- CRC-32, SHA-256 and HMAC-SHA256 against published test vectors
-- the boot record: a power cut at every write, and the newest valid
-  record wins
-- a full update through each driver (SIM800, SIM7600, Quectel, ESP-AT in
-  both reply formats) and over plain sockets, with the download slot both
-  in internal flash and on W25Q
-- a wrong key, an image for another board, a corrupted image, a missing
-  file
-- power cuts at twelve points spread over download and install, and
-  every few writes of the boot record; each is followed by a fresh boot
-  that has to finish the job
-- a server that drops the connection every 30 KB
-- rollback of a firmware that never confirms
-- clean `-Wall -Wextra -Werror` builds of the bootloader
-  (`-DFOTA_BOOTLOADER`) and the W5500 driver
-
 ## Layout of this repository
 
 ```
@@ -251,7 +217,6 @@ bootloader/        main.c for the bootloader project
 examples/cubeide/  STM32CubeIDE projects: F407 + SIM7600 + W25Q, F411 + W5500
 examples/          configs for F103 + ESP-AT and G474 + Quectel + W25Q
 tools/             fota_pack.py, fota_server.py
-tests/             automated test suite
 docs/              guides, diagrams and the PDF manual (English and Turkish)
 ```
 

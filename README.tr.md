@@ -32,16 +32,9 @@ STM32 aileleri: F0, F1, F2, F3, F4, F7, G0, G4, H7, L0, L1, L4, WB.
 
 ## Durum
 
-Sürüm 1.0.0. `tests/` klasöründe güncelleme yolunun tamamını çalıştıran
-otomatik bir test takımı var:
-
-- SIM800, SIM7600, Quectel ve ESP-AT sürücüleri ve iki alan türü (dahili
-  flash ve W25Q)
-- indirme ve kurulum sırasında elektrik kesintisi, kopan bağlantılar
-- yanlış anahtar, başka karta ait imaj, geri alma
-
-STM32CubeIDE örnek projeleri GNU Arm derleyicisiyle uyarısız derleniyor.
-Hata bildirimlerine ve katkılara açığım.
+Sürüm 1.0.0. STM32CubeIDE örnek projeleri GNU Arm derleyicisiyle uyarısız
+derleniyor; GitHub Actions her yüklemede onları yeniden derliyor. Hata
+bildirimlerine ve katkılara açığım.
 
 ## Parçalar nasıl birleşiyor
 
@@ -213,33 +206,6 @@ kullanılmayan fonksiyonları atmadan önceki üst sınır.
 Bootloader'ın RAM değerlerine linker script'inin ayırdığı 1,5 KB stack
 ve heap dahil. İndirme sırasında çağıran görev 2-3 KB stack istiyor.
 
-## Testler
-
-```
-cd tests
-make            # bütün varyantları derler ve çalıştırır
-make VERBOSE=1  # kütüphane loglarıyla
-```
-
-Bir C derleyicisi ve Python 3 yeterli; Linux ve macOS'ta çalışıyor.
-Testlerin kapsadıkları:
-
-- CRC-32, SHA-256 ve HMAC-SHA256, yayımlanmış test vektörleriyle
-- boot kaydı: her yazmada elektrik kesintisi; en yeni geçerli kaydın
-  seçilmesi
-- her sürücü üzerinden (SIM800, SIM7600, Quectel, iki yanıt formatıyla
-  ESP-AT) ve düz soketlerle tam güncelleme; indirme alanı hem dahili
-  flash'ta hem W25Q'da
-- yanlış anahtar, başka karta ait imaj, bozuk imaj, sunucuda olmayan
-  dosya
-- indirme ve kurulum boyunca dağılmış on iki noktada, ayrıca boot kaydı
-  yazılırken birkaç yazmada bir elektrik kesintisi; her seferinde yeni
-  bir açılış işi tamamlamak zorunda
-- her 30 KB'ta bağlantıyı koparan bir sunucu
-- kendini hiç onaylamayan bir yazılımın geri alınması
-- bootloader (`-DFOTA_BOOTLOADER`) ve W5500 sürücüsünün
-  `-Wall -Wextra -Werror` ile uyarısız derlenmesi
-
 ## Depo düzeni
 
 ```
@@ -251,7 +217,6 @@ bootloader/        bootloader projesi için main.c
 examples/cubeide/  STM32CubeIDE projeleri: F407 + SIM7600 + W25Q, F411 + W5500
 examples/          F103 + ESP-AT ve G474 + Quectel + W25Q ayarları
 tools/             fota_pack.py, fota_server.py
-tests/             otomatik test takımı
 docs/              rehberler, şemalar ve PDF kılavuz (İngilizce ve Türkçe)
 ```
 
