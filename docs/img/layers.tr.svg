@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker><marker id="s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#333333"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="22" font-size="12" fill="#111111" font-weight="600" text-anchor="start">uygulama derlemesi</text>
+<text x="880" y="22" font-size="12" fill="#555555" font-weight="600" text-anchor="end">bootloader derlemesi (-DFOTA_BOOTLOADER)</text>
+<rect x="20" y="32" width="620" height="50" rx="4" fill="#ffffff" stroke="#333333" stroke-width="1.1"/>
+<text x="330" y="62" font-size="14" fill="#111111" font-weight="600" text-anchor="middle">Uygulaman</text>
+<rect x="660" y="32" width="220" height="50" rx="4" fill="#e4e4e4" stroke="#333333" stroke-width="1.1"/>
+<text x="770" y="62" font-size="14" fill="#111111" font-weight="600" text-anchor="middle">Bootloader main()</text>
+<rect x="20" y="92" width="620" height="60" rx="4" fill="#ffffff" stroke="#333333" stroke-width="1.1"/>
+<text x="330" y="117.5" font-size="14" fill="#111111" font-weight="600" text-anchor="middle">fota.h</text>
+<text x="330" y="138.5" font-size="12" fill="#111111" text-anchor="middle" fill-opacity="0.85">fota_init · fota_update · fota_check · fota_download · fota_confirm</text>
+<rect x="660" y="92" width="220" height="60" rx="4" fill="#e4e4e4" stroke="#333333" stroke-width="1.1"/>
+<text x="770" y="117.5" font-size="14" fill="#111111" font-weight="600" text-anchor="middle">fota_boot()</text>
+<text x="770" y="138.5" font-size="12" fill="#111111" text-anchor="middle" fill-opacity="0.85">kurulum · deneme · geri alma</text>
+<rect x="20" y="162" width="235" height="80" rx="4" fill="#f4f4f4" stroke="#333333" stroke-width="1.1"/>
+<text x="137.5" y="197.5" font-size="14" fill="#111111" font-weight="600" text-anchor="middle">HTTP/1.1 istemcisi</text>
+<text x="137.5" y="218.5" font-size="12" fill="#111111" text-anchor="middle" fill-opacity="0.85">Range · yönlendirme · devam</text>
+<rect x="265" y="162" width="375" height="80" rx="4" fill="#f4f4f4" stroke="#333333" stroke-width="1.1"/>
+<text x="452.5" y="190" font-size="14" fill="#111111" font-weight="600" text-anchor="middle">Ağ sürücüleri</text>
+<text x="452.5" y="211" font-size="12" fill="#111111" text-anchor="middle" fill-opacity="0.85">SIM800 · SIM7600 · Quectel · ESP-AT · W5500</text>
+<text x="452.5" y="226" font-size="12" fill="#111111" text-anchor="middle" fill-opacity="0.85">kesmeyle veri alan AT motoru</text>
+<rect x="20" y="270" width="280" height="70" rx="4" fill="#f4f4f4" stroke="#333333" stroke-width="1.1"/>
+<text x="160" y="300.5" font-size="14" fill="#111111" font-weight="600" text-anchor="middle">İmaj kontrolü</text>
+<text x="160" y="321.5" font-size="12" fill="#111111" text-anchor="middle" fill-opacity="0.85">CRC-32 · SHA-256 · HMAC-SHA256</text>
+<rect x="310" y="270" width="280" height="70" rx="4" fill="#f4f4f4" stroke="#333333" stroke-width="1.1"/>
+<text x="450" y="300.5" font-size="14" fill="#111111" font-weight="600" text-anchor="middle">Boot kaydı</text>
+<text x="450" y="321.5" font-size="12" fill="#111111" text-anchor="middle" fill-opacity="0.85">A/B günlük, kesintiye dayanıklı</text>
+<rect x="600" y="270" width="280" height="70" rx="4" fill="#f4f4f4" stroke="#333333" stroke-width="1.1"/>
+<text x="740" y="300.5" font-size="14" fill="#111111" font-weight="600" text-anchor="middle">Depolama</text>
+<text x="740" y="321.5" font-size="12" fill="#111111" text-anchor="middle" fill-opacity="0.85">dahili flash · W25Qxx</text>
+<rect x="20" y="350" width="860" height="60" rx="4" fill="#f4f4f4" stroke="#333333" stroke-width="1.1"/>
+<text x="450" y="375.5" font-size="14" fill="#111111" font-weight="600" text-anchor="middle">Port: STM32 HAL</text>
+<text x="450" y="396.5" font-size="12" fill="#111111" text-anchor="middle" fill-opacity="0.85">UART · SPI · GPIO · dahili flash · IWDG · atlama</text>
+<rect x="20" y="424" width="860" height="60" rx="4" fill="#d6d6d6" stroke="#333333" stroke-width="1.1"/>
+<text x="450" y="449.5" font-size="14" fill="#111111" font-weight="600" text-anchor="middle">Donanım</text>
+<text x="450" y="470.5" font-size="12" fill="#111111" text-anchor="middle" fill-opacity="0.85">STM32  +  modem, Wi-Fi ya da Ethernet modülü  +  isteğe bağlı W25Q</text>
+<rect x="12" y="263" width="876" height="154" rx="4" fill="none" stroke="#999999" stroke-width="1"/>
+<path d="M770,152 L770,261" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="760" y="257" font-size="11.5" fill="#555555" font-style="italic" text-anchor="end">iki derlemede de kullanılır</text>
+</svg>

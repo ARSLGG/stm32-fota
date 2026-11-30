@@ -1,0 +1,8 @@
+* text=auto
+*.pdf binary
+*.sh text eol=lf
+
+# ST HAL, CMSIS and CubeMX output in the examples: keep them out of the language stats
+examples/cubeide/**/Drivers/** linguist-vendored
+examples/cubeide/**/Core/Startup/** linguist-vendored
+*.ioc linguist-generated

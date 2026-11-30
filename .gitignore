@@ -1,0 +1,8 @@
+tests/build/
+*.fota
+*.key
+__pycache__/
+.DS_Store
+examples/cubeide/*/*/Debug/
+examples/cubeide/*/*/Release/
+examples/cubeide/*/*/cli-build/
